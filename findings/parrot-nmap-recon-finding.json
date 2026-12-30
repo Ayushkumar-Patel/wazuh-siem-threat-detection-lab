@@ -1,0 +1,23 @@
+{
+  "attack": "Network reconnaissance / port scan",
+  "attacker": "Parrot OS 192.168.152.144 (second attacker box), nmap 7.95",
+  "target": "ubuntu-victim 192.168.152.139 (agent 002)",
+  "command": "nmap -sV 192.168.152.139",
+  "scan_result": "Only 22/tcp open (OpenSSH 9.6p1 Ubuntu); 999 ports conn-refused",
+  "finding": {
+    "rule_title": "SSH connection closed before authentication - 192.168.152.144",
+    "rule_id": "7ea5c859-c7c2-5ba9-bffa-fdf4f7aa2fda",
+    "rule_level": "low",
+    "rule_status": "experimental",
+    "integration": "system-auth",
+    "event_action": "connection-closed",
+    "event_category": "network",
+    "event_outcome": "failure",
+    "source_ip": "192.168.152.144",
+    "mitre": { "technique": "T1046 Network Service Discovery", "tactic": "TA0007 Discovery" },
+    "raw_log": "Dec 27 06:35:49 ubuntu sshd[4941]: Connection closed by 192.168.152.144 port 43568 [preauth]",
+    "hits": "2 findings in the scan window"
+  },
+  "authlog_evidence": "auth.log on ubuntu-victim showed the nmap -sV probe against sshd: banner exchange / 'Unable to negotiate ... no matching host key type' (ssh-dss, ssh-rsa, ecdsa-sha2-nistp384/521) and 'Connection closed [preauth]' from 192.168.152.144 — nmap's version probes handshaking then dropping.",
+  "note": "nmap -sV only generated findings for the one open service (SSH), because closed ports are silently conn-refused and there's no firewall logging on the victim. For a scan with few open ports this is quiet; enabling ufw logging would surface the dropped-port probes too."
+}

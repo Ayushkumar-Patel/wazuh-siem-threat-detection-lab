@@ -1,0 +1,31 @@
+{
+  "_index": ".ds-wazuh-findings-v5-system-activity-000001",
+  "_id": "Oc-31qxWRi5L0XgNyLozfA",
+  "_source": {
+    "@timestamp": "2026-12-27T05:41:29.784401784Z",
+    "related": { "ip": ["192.168.152.133"], "user": ["poc-attacker"] },
+    "host": { "name": "Win11" },
+    "wazuh": {
+      "agent": { "name": "windows-victim", "id": "003", "version": "v5.0.0",
+        "host": { "hostname": "WIN11", "os": { "name": "Microsoft Windows 11 Home", "version": "10.0.26300.10251" } } },
+      "integration": { "name": "windows", "category": "system-activity",
+        "decoders": ["decoder/core-wazuh-message/0","decoder/windows-event/0","decoder/windows-security/0"] },
+      "rule": { "level": "low", "id": "3d0ef19c-dec0-5aea-a5e0-3bd6b30f1d4b",
+        "title": "Logon failed - poc-attacker", "status": "experimental",
+        "mitre": { "technique": { "name": ["Brute Force","Valid Accounts"], "id": ["T1110","T1078"] },
+          "tactic": { "name": ["Initial Access","Persistence","Privilege Escalation","Stealth","Credential Access"],
+            "id": ["TA0001","TA0003","TA0004","TA0005","TA0006"] } },
+        "compliance": { "hipaa": ["164.308(a)(5)(ii)(C)"], "pci_dss": ["10.2.1.4"], "nis2": ["IR-3.2"],
+          "gdpr": ["Article 32","Article 33","Article 5"] } },
+      "space": { "name": "standard" }
+    },
+    "source": { "ip": "192.168.152.133", "port": 50356 },
+    "event": { "code": "4625", "action": "authentication-failure", "category": ["authentication"],
+      "dataset": "security", "outcome": "failure",
+      "reason": "User logon with misspelled or bad user account Status=0xc000006d SubjectLogonId=0x0" },
+    "message": "An account failed to log on",
+    "error": { "code": "0xc0000064" },
+    "user": { "domain": "Win11", "name": "poc-attacker", "id": "S-1-0-0",
+      "target": { "name": "poc-attacker", "id": "S-1-0-0" } }
+  }
+}

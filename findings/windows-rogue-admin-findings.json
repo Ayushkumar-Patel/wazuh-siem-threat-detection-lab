@@ -1,0 +1,38 @@
+{
+  "finding_1_user_created": {
+    "rule_title": "New user account created",
+    "rule_id": "2353d6c7-48d8-5386-9965-31dc2c0c9929",
+    "rule_level": "low",
+    "rule_status": "stable",
+    "event_code": "4720",
+    "event_action": "user-created",
+    "event_category": "iam",
+    "event_outcome": "success",
+    "integration": "windows (normalized-identity)",
+    "agent": "windows-victim (003) / WIN11 / Microsoft Windows 11 Home 10.0.26300.10251",
+    "actor": "ayush (SID ...-1001)",
+    "target_user": "poc-user (SID ...-1002)",
+    "mitre": { "technique": "T1136 Create Account (.001 Local, .003 Cloud)", "tactic": "TA0003 Persistence" },
+    "compliance": { "pci_dss": "10.2.1.5", "nis2": ["IR-11.5","IR-3.2"], "fedramp": "AC-2(4)", "nist_800_53": "AC-2(4)" },
+    "timestamp": "2026-12-27T05:56:05.1985041Z"
+  },
+  "finding_2_added_to_admins": {
+    "rule_title": "User added to privileged group Administrators",
+    "rule_id": "58cbf651-55c9-5a41-8b2c-132be9cf4902",
+    "rule_level": "medium",
+    "rule_status": "stable",
+    "event_code": "4732",
+    "event_action": "user-added-to-group",
+    "event_category": "iam",
+    "event_outcome": "success",
+    "integration": "windows (normalized-identity)",
+    "agent": "windows-victim (003) / WIN11 / Microsoft Windows 11 Home",
+    "actor": "ayush (SID ...-1001)",
+    "target_member": "poc-user (SID ...-1002)",
+    "target_group": "Administrators (Builtin, S-1-5-32-544)",
+    "mitre": { "technique": "T1098 Account Manipulation", "tactic": ["TA0003 Persistence","TA0004 Privilege Escalation"] },
+    "compliance": { "nis2": ["IR-11.2","IR-3.2"], "fedramp": "AC-2(7)", "nist_800_53": "AC-2(7)" },
+    "timestamp": "2026-12-27T05:56:05.4924901Z"
+  },
+  "note": "Both events share SubjectLogonId 0x4e06be and the same actor (ayush), so Wazuh links the account creation and the privilege grant to one session. Discover showed 5 hits in the window: 4720 (user-created) + three 4732 (added to Administrators, Users, None) + the earlier ubuntu-victim sudo finding."
+}

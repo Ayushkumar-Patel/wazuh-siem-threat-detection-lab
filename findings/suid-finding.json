@@ -1,0 +1,46 @@
+{
+  "_index": ".ds-wazuh-findings-v5-system-activity-000001",
+  "_id": "M2CKUXxtdKeOJBFDLS69Sw",
+  "_source": {
+    "wazuh": {
+      "cluster": { "node": "node01", "name": "wazuh" },
+      "protocol": { "location": "suid-sgid-scan", "queue": 49 },
+      "agent": {
+        "host": {
+          "hostname": "ubuntu",
+          "os": { "name": "Ubuntu", "type": "linux", "version": "24.04.1 LTS (Noble Numbat)", "platform": "ubuntu" },
+          "architecture": "x86_64"
+        },
+        "name": "ubuntu-victim", "groups": ["default"], "id": "002", "version": "v5.0.0"
+      },
+      "integration": {
+        "name": "suid_monitoring",
+        "decoders": ["decoder/core-wazuh-message/0", "decoder/suid-sgid-scan/0"],
+        "category": "system-activity"
+      },
+      "rule": {
+        "level": "high",
+        "mitre": {
+          "technique": { "name": ["Abuse Elevation Control Mechanism"], "id": ["T1548"] },
+          "subtechnique": { "name": ["Abuse Elevation Control Mechanism: Setuid and Setgid"], "id": ["T1548.001"] },
+          "tactic": { "name": ["Privilege Escalation"], "id": ["TA0004"] }
+        },
+        "id": "c02942bc-ce1f-4d98-8d21-9d1220a3417c",
+        "title": "SUID or SGID file in a user-writable directory - /tmp/.poc-bash",
+        "tags": ["high", "suid_monitoring", "attack.privilege-escalation", "attack.t1548.001"],
+        "status": "experimental"
+      },
+      "event": { "id": "60780926-4e3a-48a9-a2ba-a8c75819ad92" },
+      "space": { "name": "custom" }
+    },
+    "@timestamp": "2026-12-26T19:22:30.648525570Z",
+    "file": { "mode": "4755", "owner": "root", "path": "/tmp/.poc-bash" },
+    "event": {
+      "original": "wazuh: output: 'suid-sgid-scan': 4755 root /tmp/.poc-bash",
+      "kind": "event", "action": "suid-sgid-file-found",
+      "index": ".ds-wazuh-events-v5-system-activity-000001",
+      "category": ["file"], "type": ["info"],
+      "dataset": "suid-sgid-scan", "doc_id": "GPTkGcqEGWzS5wtaf5JpQEHahqs"
+    }
+  }
+}
